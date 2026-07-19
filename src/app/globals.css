@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== Mobile-responsive form and modal fixes ===== */
+
+/* 1. Form inputs/selects/textareas fill their grid cell in modal forms (grid layout only)
+      Using .grid selector avoids breaking flex-based filter bars */
+.grid input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]):not([type="image"]),
+.grid select,
+.grid textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+/* 2. Modal overlay: side padding on mobile so the dialog doesn't go edge-to-edge */
+@media (max-width: 767px) {
+  .fixed.inset-0.z-50 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ===== Payroll Print Styles ===== */
+@media print {
+  body, html {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .payroll-outer {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    background: white !important;
+  }
+  .payroll-print-container {
+    display: block !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    padding: 10mm !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .payroll-signature {
+    padding-bottom: 0 !important;
+    margin-top: 20px !important;
+  }
+  .payroll-dept-table,
+  .payroll-grand-total {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    display: block !important;
+  }
+  .payroll-grand-total table {
+    width: 100% !important;
+    min-width: 100% !important;
+    table-layout: auto !important;
+    display: table !important;
+  }
+  .payroll-grand-total table thead { display: table-header-group !important; }
+  .payroll-grand-total table tbody { display: table-row-group !important; }
+  .payroll-grand-total table tfoot { display: table-footer-group !important; }
+  .payroll-grand-total table tr { display: table-row !important; }
+  .payroll-grand-total table th,
+  .payroll-grand-total table td { display: table-cell !important; }
+  @page {
+    margin: 10mm;
+  }
+}
+
+/* ===== Mobile Responsive Overrides ===== */
+@media screen and (max-width: 767px) {
+  /* Make all module content areas full-width on mobile (override sidebar offset) */
+  .left-\[200px\],
+  .left-\[50px\] {
+    left: 0 !important;
+  }
+
+  /* Main content area clips horizontal overflow */
+  .absolute.top-\[72px\] {
+    overflow-x: hidden !important;
+  }
+
+  /* Tables themselves become scrollable blocks.
+     Only the TABLE scrolls — pagination/buttons outside stay normal */
+  table {
+    display: block !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    min-width: 0 !important;
+  }
+
+  /* Restore table internal elements so columns align correctly */
+  table thead,
+  table tbody,
+  table tfoot,
+  table tr {
+    display: table;
+    width: 100%;
+    table-layout: auto;
+  }
+  table thead { display: table-header-group; }
+  table tbody { display: table-row-group; }
+  table tfoot { display: table-footer-group; }
+  table tr    { display: table-row; }
+  table th,
+  table td    { display: table-cell; }
+
+  /* Set min-width on the inner groups so scroll activates */
+  table thead,
+  table tbody,
+  table tfoot {
+    min-width: 600px;
+  }
+
+  /* w-11/12 containers become full width */
+  .w-11\/12 {
+    width: 100% !important;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  /* Make form grids stack properly on mobile */
+  .grid.grid-cols-2:not([class*="sm\:grid-cols"]):not([class*="md\:grid-cols"]),
+  .grid.grid-cols-3:not([class*="sm\:grid-cols"]):not([class*="md\:grid-cols"]),
+  .grid.grid-cols-4:not([class*="sm\:grid-cols"]):not([class*="md\:grid-cols"]),
+  .grid.grid-cols-5:not([class*="sm\:grid-cols"]):not([class*="md\:grid-cols"]) {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Fix any fixed width containers */
+  .w-\[90\%\],
+  .w-\[95\%\] {
+    width: 95% !important;
+  }
+
+  /* Prevent horizontal overflow on body */
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Make filter/action bars wrap on mobile — but NOT pagination rows */
+  .flex.space-x-4:not(.justify-between) {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .flex.space-x-4:not(.justify-between) > * {
+    margin-left: 0 !important;
+  }
+
+  /* Pagination rows stay aligned */
+  .flex.justify-between.items-center {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+  }
+
+  /* Make flex gap bars wrap */
+  .flex.gap-4,
+  .flex.gap-6 {
+    flex-wrap: wrap;
+  }
+
+  /* Modal responsiveness - add padding to modal containers */
+  .fixed.inset-0.flex {
+    padding: 0.5rem !important;
+  }
+
+  /* Chart containers */
+  .w-2\/3,
+  .w-2\/5 {
+    width: 100% !important;
+  }
+
+  /* Headings */
+  .text-2xl {
+    font-size: 1.25rem !important;
+  }
+  .text-3xl {
+    font-size: 1.5rem !important;
+  }
+
+  /* Padding adjustments */
+  .px-8 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .p-8 {
+    padding: 1rem !important;
+  }
+  .p-6 {
+    padding: 0.75rem !important;
+  }
+}

@@ -1,0 +1,54 @@
+<svg width="80" height="100" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Exact gradient from your logo -->
+    <linearGradient id="brandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D67543"/>
+      <stop offset="50%" style="stop-color:#B85D3A"/>
+      <stop offset="100%" style="stop-color:#9A4A32"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Light background -->
+  <rect width="80" height="100" fill="#FAFAFA" rx="3"/>
+  
+  <!-- Main DB Logo as in your image -->
+  <g transform="translate(8, 12)">
+    
+    <!-- D Letter - exactly matching your design -->
+    <path d="M0 0 L0 50 L20 50 C32 50 40 42 40 35 L40 15 C40 8 32 0 20 0 Z 
+             M6 6 L6 44 L20 44 C28 44 34 38 34 35 L34 15 C34 12 28 6 20 6 Z" 
+          fill="url(#brandGradient)"/>
+    
+    <!-- B Letter - with exact curves from your logo -->
+    <g transform="translate(28, 0)">
+      <!-- Vertical stem -->
+      <rect x="0" y="0" width="6" height="50" fill="url(#brandGradient)"/>
+      
+      <!-- Top B bump -->
+      <path d="M6 0 L22 0 C28 0 32 4 32 10 C32 16 28 20 22 20 L6 20 Z
+               M6 4 L20 4 C24 4 28 6 28 10 C28 14 24 16 20 16 L6 16 Z" 
+            fill="url(#brandGradient)"/>
+      
+      <!-- Bottom B bump -->
+      <path d="M6 20 L25 20 C32 20 36 24 36 30 C36 36 32 40 25 40 L6 40 Z
+               M6 24 L23 24 C28 24 32 26 32 30 C32 34 28 36 23 36 L6 36 Z" 
+            fill="url(#brandGradient)"/>
+      
+      <!-- Stylistic curves for 3D effect -->
+      <path d="M20 10 Q26 10 30 15 Q26 20 20 20" 
+            fill="none" stroke="url(#brandGradient)" stroke-width="1.5" opacity="0.5"/>
+      <path d="M23 30 Q30 30 34 35 Q30 40 23 40" 
+            fill="none" stroke="url(#brandGradient)" stroke-width="1.5" opacity="0.5"/>
+    </g>
+    
+  </g>
+  
+  <!-- BahonByte text exactly as in your logo -->
+  <text x="40" y="78" 
+        text-anchor="middle" 
+        font-family="Arial, sans-serif" 
+        font-size="11" 
+        font-weight="600" 
+        fill="#9A4A32">BahonByte</text>
+        
+</svg>
